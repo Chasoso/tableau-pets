@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest manifest-version="0.1" xmlns="http://www.tableau.com/xml/extension_manifest">
+  <workspace-extension id="local.tableau.pets.cat" extension-version="1.0.0">
+    <default-locale>ja_JP</default-locale>
+    <name resource-id="name"/>
+    <description>A small cat companion for your Tableau workspace.</description>
+    <author name="Tableau Pets" email="pets@example.invalid" organization="Tableau Pets" website="https://example.invalid"/>
+    <min-api-version>1.1</min-api-version>
+    <source-location>
+      <url>index.html</url>
+    </source-location>
+    <entry-points>
+      <authoring-toolbar region="primary">
+        <label resource-id="name"/>
+        <icon>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#666666">
+            <path d="M4 11V4l6 4h4l6-4v7a8 8 0 1 1-16 0Zm5 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-5 4 2 2 2-2h-4Z"/>
+          </svg>
+        </icon>
+        <on-click><side-pane/></on-click>
+      </authoring-toolbar>
+      <authoring-menu>
+        <label resource-id="name"/>
+        <on-click><side-pane/></on-click>
+      </authoring-menu>
+    </entry-points>
+  </workspace-extension>
+  <resources>
+    <resource id="name"><text locale="ja_JP">Tableau Pets</text></resource>
+  </resources>
+</manifest>

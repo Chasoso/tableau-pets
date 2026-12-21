@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau Pets</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./vendor/tableau.extensions.1.18.1.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="panel" aria-label="Tableau Pets">
+    <p id="connection" class="visually-hidden" role="status">Tableau に接続しています…</p>
+
+    <section id="pet-room" hidden aria-label="ペット">
+      <div id="controls" class="controls">
+        <button id="pet-settings" class="icon-button" type="button" aria-label="ペットの設定" aria-controls="name-form" aria-expanded="false"></button>
+        <form id="name-form" hidden aria-label="ペットの設定">
+          <div id="pet-options" class="pet-options" role="group" aria-label="ペットの種類"></div>
+          <div class="name-fields">
+            <input id="name-input" name="pet-name" type="text" autocomplete="off" aria-label="ペットの名前" aria-describedby="name-message">
+            <button class="icon-button" type="submit" aria-label="保存"><span aria-hidden="true">✓</span></button>
+            <button id="cancel-name" class="icon-button" type="button" aria-label="キャンセル"><span aria-hidden="true">×</span></button>
+          </div>
+        </form>
+      </div>
+      <p id="name-message" class="visually-hidden" role="status"></p>
+
+      <div id="room">
+        <div id="track" class="track">
+          <button id="pet" class="pet" type="button" aria-label="ペットをなでる">
+            <span class="pet-art" aria-hidden="true"></span>
+            <span class="hearts" aria-hidden="true">♥</span>
+          </button>
+        </div>
+      </div>
+      <p id="feedback" class="visually-hidden" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

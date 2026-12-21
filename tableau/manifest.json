@@ -1,0 +1,8 @@
+{
+  "id": "local.tableau.pets",
+  "version": "1.0.0",
+  "manifestVersion": "0.1",
+  "name": "Tableau Pets",
+  "author": "Tableau Pets",
+  "requestedOrigins": ""
+}

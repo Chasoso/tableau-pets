@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light dark;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid Highlight; outline-offset: 1px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.panel { height: 100dvh; padding: 4px 8px; }
+#pet-room {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+.controls {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 26px;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+}
+.icon-button svg { stroke: currentColor; }
+.icon-button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: min(100%, 236px);
+  gap: 3px;
+}
+.pet-options, .name-fields { display: flex; gap: 2px; align-items: center; }
+.name-fields { flex: 1 1 110px; min-width: 0; }
+.pet-option[aria-pressed='true'] { box-shadow: inset 0 0 0 1px GrayText; }
+.pet-thumbnail {
+  width: 21px;
+  height: 19px;
+  background-repeat: no-repeat;
+}
+input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 24px;
+  border: 1px solid GrayText;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+input[aria-invalid='true'] { border-color: #b65339; }
+
+#room {
+  grid-row: 2;
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+}
+.track { position: relative; width: 100%; height: min(82px, 100%); }
+.pet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  transform: translateX(var(--position, 0px));
+}
+.pet-art {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  transform: scaleX(var(--direction, 1));
+}
+.hearts { display: none; position: absolute; right: 7px; top: 0; color: #c46b54; font-size: 16px; }
+[data-petted] .hearts { display: block; animation: heart 1.8s ease-out both; }
+
+@keyframes heart { from { transform: translateY(6px); } to { transform: translateY(-14px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-petted] .hearts { animation: none; }
+}
